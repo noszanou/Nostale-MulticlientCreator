@@ -15,7 +15,9 @@ constexpr std::size_t kIpSearchStart = 0x025000;
 constexpr auto kLauncherCheck = "0F 8C ? ? ? ? 8D 55 DC B8 ? ? ? ? E8 ? ? ? ?"_sig;
 constexpr auto kLauncherCheckEnd = "E8 ? ? ? ? 0F 85 ? ? ? ? 33 C0 55 68 ? ? ? ?"_sig;
 
-constexpr auto kLanguageSet = "A1 ? ? ? ? C6 00 00 C6 45 EB 01"_sig;
+// mov eax,[lang]; mov byte ptr [eax],0; mov byte ptr [ebp-?],1  (default when ParamCount < 2)
+// The local's stack offset moves between client builds (EB -> EF), so it is wildcarded.
+constexpr auto kLanguageSet = "A1 ? ? ? ? C6 00 00 C6 45 ? 01"_sig;
 constexpr std::size_t kLanguageByte = 7;
 
 }
